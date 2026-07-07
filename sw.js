@@ -1,4 +1,4 @@
-const CACHE = 'swim-menu-v1';
+const CACHE = 'swim-menu-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
