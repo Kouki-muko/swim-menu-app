@@ -11,221 +11,26 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="スイムメニュー">
-<style>
-  :root {
-    --blue: #0b6bcb;
-    --blue-dark: #084c93;
-    --blue-pale: #e8f2fc;
-    --bg: #f4f7fa;
-    --card: #ffffff;
-    --border: #d8e0e8;
-    --text: #1c2b36;
-    --muted: #64798a;
-    --danger: #c62828;
-    --radius: 10px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 14px;
-  }
-  header.appbar {
-    background: var(--blue);
-    color: #fff;
-    padding: 10px 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  header.appbar h1 { font-size: 18px; margin: 0; flex: 1; min-width: 180px; }
-  .appbar button {
-    background: rgba(255,255,255,.15);
-    border: 1px solid rgba(255,255,255,.5);
-    color: #fff;
-    border-radius: 6px;
-    padding: 7px 14px;
-    cursor: pointer;
-    font-size: 13px;
-  }
-  .appbar button:hover { background: rgba(255,255,255,.28); }
-
-  main { max-width: 1000px; margin: 0 auto; padding: 16px; }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-
-  /* メタ情報 */
-  .meta-grid { display: flex; gap: 12px; flex-wrap: wrap; }
-  .meta-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
-  .meta-grid input, .meta-grid select {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 7px 9px;
-    font-size: 14px;
-  }
-  #menuTitle { width: 280px; }
-
-  /* セクション */
-  .section { border-left: 4px solid var(--blue); }
-  .section-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-  .section-head input.sec-name {
-    font-size: 16px; font-weight: 700; border: 1px solid transparent;
-    border-radius: 6px; padding: 5px 8px; width: 160px; background: transparent;
-  }
-  .section-head input.sec-name:hover, .section-head input.sec-name:focus { border-color: var(--border); background: #fff; }
-  .sec-total { color: var(--muted); font-size: 13px; flex: 1; }
-  .icon-btn {
-    border: 1px solid var(--border); background: #fff; border-radius: 6px;
-    padding: 4px 9px; cursor: pointer; font-size: 13px; color: var(--muted);
-  }
-  .icon-btn:hover { background: var(--blue-pale); color: var(--blue-dark); }
-  .icon-btn.danger:hover { background: #fdecea; color: var(--danger); }
-
-  table.items { width: 100%; border-collapse: collapse; }
-  table.items th {
-    text-align: left; font-size: 11px; color: var(--muted); font-weight: 600;
-    padding: 4px 6px; border-bottom: 1px solid var(--border);
-  }
-  table.items td { padding: 4px 4px; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
-  table.items input, table.items select {
-    border: 1px solid var(--border); border-radius: 6px; padding: 6px 7px; font-size: 14px; width: 100%;
-  }
-  table.items input[type=number] { text-align: right; }
-  td.c-reps { width: 64px; }
-  td.c-x { width: 18px; text-align: center; color: var(--muted); }
-  td.c-dist { width: 80px; }
-  td.c-type { width: 96px; }
-  td.c-stroke { width: 96px; }
-  td.c-circle { width: 78px; }
-  td.c-calc { width: 120px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; white-space: nowrap; }
-  td.c-ops { width: 108px; text-align: right; white-space: nowrap; }
-  td.c-ops button { padding: 3px 7px; }
-
-  .add-row-btn, .add-sec-btn {
-    margin-top: 8px; border: 1px dashed var(--blue); color: var(--blue);
-    background: transparent; border-radius: 6px; padding: 7px 14px; cursor: pointer; font-size: 13px;
-  }
-  .add-row-btn:hover, .add-sec-btn:hover { background: var(--blue-pale); }
-  .add-sec-btn { width: 100%; padding: 12px; font-size: 14px; }
-
-  /* 合計バー */
-  .totalbar {
-    position: sticky; bottom: 0; background: var(--blue-dark); color: #fff;
-    border-radius: var(--radius); padding: 12px 20px; display: flex; gap: 28px;
-    align-items: baseline; flex-wrap: wrap; box-shadow: 0 -2px 10px rgba(0,0,0,.12);
-  }
-  .totalbar .t-label { font-size: 12px; opacity: .8; margin-right: 6px; }
-  .totalbar .t-value { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .totalbar .t-note { font-size: 11px; opacity: .7; margin-left: auto; }
-
-  /* 保存一覧モーダル */
-  dialog {
-    border: none; border-radius: var(--radius); padding: 0;
-    width: min(560px, 92vw); box-shadow: 0 10px 40px rgba(0,0,0,.25);
-  }
-  dialog::backdrop { background: rgba(10,30,50,.45); }
-  .dlg-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; }
-  .dlg-head h2 { margin: 0; font-size: 16px; flex: 1; }
-  .dlg-body { padding: 10px 18px 18px; max-height: 60vh; overflow-y: auto; }
-  .saved-item {
-    display: flex; align-items: center; gap: 10px; padding: 10px 6px;
-    border-bottom: 1px solid #eef2f6;
-  }
-  .saved-item .s-info { flex: 1; cursor: pointer; }
-  .saved-item .s-info:hover .s-title { color: var(--blue); text-decoration: underline; }
-  .saved-item .s-title { font-weight: 600; }
-  .saved-item .s-sub { font-size: 12px; color: var(--muted); }
-  .empty-note { color: var(--muted); text-align: center; padding: 24px 0; }
-
-  /* スマホ */
-  @media (max-width: 640px) {
-    header.appbar { padding: 8px 10px; gap: 6px; }
-    header.appbar h1 { font-size: 15px; flex-basis: 100%; min-width: 0; }
-    .appbar button { padding: 6px 8px; font-size: 12px; flex: 1; white-space: nowrap; }
-    main { padding: 10px 10px 90px; }
-    .card { padding: 12px; }
-
-    .meta-grid label { flex: 1 1 46%; }
-    .meta-grid input, .meta-grid select, #menuTitle { width: 100% !important; }
-    .meta-grid input, .meta-grid select,
-    table.items input, table.items select { font-size: 16px; } /* iOSのフォーカスズーム防止 */
-
-    /* 表 → グリッドカード型の行 */
-    table.items thead { display: none; }
-    table.items, table.items tbody { display: block; }
-    table.items tr {
-      display: grid;
-      grid-template-columns: 78px 14px 1fr 96px;
-      grid-template-areas:
-        "reps x dist circle"
-        "type type stroke stroke"
-        "note note note note"
-        "calc calc ops ops";
-      gap: 6px 6px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      align-items: end;
-    }
-    table.items tr:last-child { border-bottom: none; }
-    table.items td { display: block; padding: 0; border: none; width: auto; }
-    td.c-reps { grid-area: reps; } td.c-dist { grid-area: dist; }
-    td.c-type { grid-area: type; } td.c-stroke { grid-area: stroke; }
-    td.c-circle { grid-area: circle; } td.c-note { grid-area: note; }
-    td.c-calc { grid-area: calc; text-align: left; align-self: center; }
-    td.c-ops { grid-area: ops; align-self: center; }
-    td.c-x { grid-area: x; padding-bottom: 9px; }
-    td.c-reps::before, td.c-dist::before, td.c-circle::before,
-    td.c-type::before, td.c-stroke::before {
-      display: block; font-size: 10px; color: var(--muted); margin-bottom: 2px;
-    }
-    td.c-reps::before { content: "本数"; }
-    td.c-dist::before { content: "距離(m)"; }
-    td.c-circle::before { content: "サークル"; }
-    td.c-type::before { content: "種類"; }
-    td.c-stroke::before { content: "泳法"; }
-
-    .totalbar {
-      gap: 16px; padding: 10px 14px;
-      padding-bottom: calc(10px + env(safe-area-inset-bottom));
-      border-radius: var(--radius) var(--radius) 0 0;
-      margin: 0 -10px;
-    }
-    .totalbar .t-value { font-size: 18px; }
-    .totalbar .t-note { display: none; }
-  }
-
-  /* 印刷 */
-  @media print {
-    header.appbar, .add-row-btn, .add-sec-btn, .icon-btn, td.c-ops, th.c-ops { display: none !important; }
-    body { background: #fff; font-size: 12px; }
-    .card { border: none; padding: 8px 0; margin-bottom: 4px; }
-    .section { border-left: 3px solid #333; padding-left: 10px; }
-    .totalbar { position: static; background: #fff; color: #000; border-top: 2px solid #000; border-radius: 0; box-shadow: none; }
-    .meta-grid input, .meta-grid select, table.items input, table.items select,
-    .section-head input.sec-name { border: none; padding: 2px; }
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="appbar">
   <h1>🏊 スイムメニュー管理</h1>
-  <button id="btnNew">＋ 新規メニュー</button>
+  <button id="btnNew">＋ 新規</button>
   <button id="btnSave">💾 保存</button>
-  <button id="btnList">📋 保存一覧</button>
+  <button id="btnList">📋 一覧</button>
+  <button id="btnShare">🔗 共有</button>
+  <button id="btnWeek">📅 週間</button>
   <button id="btnJpg">🖼 JPG</button>
   <button id="btnPdf">📄 PDF</button>
   <button id="btnPrint">🖨 印刷</button>
 </header>
+
+<div id="banner" hidden>
+  <span>📬</span><span id="bannerText"></span>
+  <button class="icon-btn" id="bannerClose">✕</button>
+</div>
 
 <main>
   <div class="card">
@@ -252,6 +57,14 @@
 
   <button class="add-sec-btn" id="btnAddSection">＋ セクションを追加（W-up / Kick / Main など）</button>
 
+  <div class="card" id="recordCard">
+    <h3>📝 実施記録</h3>
+    <div class="rec-head">
+      <label><input type="checkbox" id="recDone"> 実施済み</label>
+    </div>
+    <textarea id="recMemo" placeholder="実測タイム・出席・所感などのメモ（メニューと一緒に保存されます）"></textarea>
+  </div>
+
   <div class="totalbar" id="totalbar">
     <span><span class="t-label">総距離</span><span class="t-value" id="totalDist">0 m</span></span>
     <span><span class="t-label">推定所要時間</span><span class="t-value" id="totalTime">–</span></span>
@@ -265,454 +78,56 @@
     <h2>保存済みメニュー</h2>
     <button class="icon-btn" onclick="dlgList.close()">閉じる</button>
   </div>
-  <div class="dlg-body" id="savedList"></div>
+  <div class="dlg-body">
+    <div class="list-toolbar">
+      <input type="text" id="listSearch" placeholder="タイトル・メモで検索">
+      <select id="listSort">
+        <option value="new">日付が新しい順</option>
+        <option value="old">日付が古い順</option>
+        <option value="dist">距離が多い順</option>
+        <option value="title">タイトル順</option>
+      </select>
+      <select id="listFilter">
+        <option value="all">すべて</option>
+        <option value="template">📌 テンプレのみ</option>
+      </select>
+    </div>
+    <div class="list-toolbar">
+      <button class="icon-btn" id="btnExportJson">⬇ JSON書き出し（バックアップ）</button>
+      <button class="icon-btn" id="btnImportJson">⬆ JSON読み込み</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <div id="savedList"></div>
+  </div>
 </dialog>
 
-<script>
-'use strict';
+<dialog id="dlgNew">
+  <div class="dlg-head">
+    <h2>新規メニュー</h2>
+    <button class="icon-btn" onclick="dlgNew.close()">閉じる</button>
+  </div>
+  <div class="dlg-body">
+    <button class="new-blank-btn" id="btnNewBlank">＋ 空のメニューで開始</button>
+    <div class="tpl-label">📌 テンプレートから作成:</div>
+    <div id="tplList"></div>
+  </div>
+</dialog>
 
-const SECTION_PRESETS = ['W-up', 'Kick', 'Pull', 'Drill', 'Main', 'Sub Main', 'Dive', 'Easy', 'Down'];
-const TYPES   = ['Swim', 'Kick', 'Pull', 'Drill', 'Dive', 'Easy', 'Hard', 'Des', 'Build'];
-const STROKES = ['Fr', 'Ba', 'Br', 'Fly', 'IM', 'Choice', 'S1', 'Form'];
+<dialog id="dlgWeek">
+  <div class="dlg-head">
+    <h2>📅 週間ビュー</h2>
+    <button class="icon-btn" onclick="dlgWeek.close()">閉じる</button>
+  </div>
+  <div class="week-nav">
+    <button class="icon-btn" id="btnWeekPrev">◀ 前週</button>
+    <button class="icon-btn" id="btnWeekToday">今週</button>
+    <button class="icon-btn" id="btnWeekNext">次週 ▶</button>
+    <span class="range" id="weekRange"></span>
+  </div>
+  <div class="dlg-body" id="weekDays"></div>
+  <div class="wk-foot" id="weekTotals"></div>
+</dialog>
 
-// 距離: 25m刻み（〜400）＋よく使う長距離
-const DIST_OPTIONS = [];
-for (let d = 25; d <= 400; d += 25) DIST_OPTIONS.push(String(d));
-[450, 500, 600, 700, 800, 1000, 1200, 1500, 2000].forEach(d => DIST_OPTIONS.push(String(d)));
-
-// サークル: 〜3:00は5秒刻み、〜6:00は15秒刻み、〜10:00は30秒刻み
-function fmtCircle(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
-const CIRCLE_OPTIONS = [''];
-for (let s = 20; s <= 180; s += 5) CIRCLE_OPTIONS.push(fmtCircle(s));
-for (let s = 195; s <= 360; s += 15) CIRCLE_OPTIONS.push(fmtCircle(s));
-for (let s = 390; s <= 600; s += 30) CIRCLE_OPTIONS.push(fmtCircle(s));
-
-const STORAGE_KEY = 'swimMenus.v1';
-
-// ---------- 状態 ----------
-let menu = newMenu();
-
-function newMenu() {
-  return {
-    id: null,
-    title: '',
-    date: new Date().toISOString().slice(0, 10),
-    pool: '25',
-    note: '',
-    sections: [
-      { name: 'W-up', items: [newItem(1, 400, 'Swim', 'Choice', '')] },
-      { name: 'Main', items: [newItem(8, 100, 'Swim', 'Fr', '1:40')] },
-      { name: 'Down', items: [newItem(1, 200, 'Easy', 'Choice', '')] },
-    ],
-  };
-}
-function newItem(reps = 4, dist = 50, type = 'Swim', stroke = 'Fr', circle = '') {
-  return { reps, dist, type, stroke, circle, note: '' };
-}
-
-// ---------- サークル解析 ----------
-function parseCircle(str) {
-  if (!str) return 0;
-  str = String(str).trim();
-  const m = str.match(/^(\d+)[:'](\d{1,2})$/);
-  if (m) return (+m[1]) * 60 + (+m[2]);
-  if (/^\d+(\.\d+)?$/.test(str)) return +str;  // 秒だけの入力
-  return 0;
-}
-function fmtTime(sec) {
-  if (!sec) return '–';
-  sec = Math.round(sec);
-  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-  if (h) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  return `${m}:${String(s).padStart(2, '0')}`;
-}
-
-// ---------- 集計 ----------
-function itemDist(it) { return (+it.reps || 0) * (+it.dist || 0); }
-function itemTime(it) { return (+it.reps || 0) * parseCircle(it.circle); }
-function sectionTotals(sec) {
-  return sec.items.reduce((a, it) => {
-    a.dist += itemDist(it); a.time += itemTime(it); return a;
-  }, { dist: 0, time: 0 });
-}
-
-// ---------- 描画 ----------
-const $sections = document.getElementById('sections');
-
-function render() {
-  document.getElementById('menuTitle').value = menu.title;
-  document.getElementById('menuDate').value = menu.date;
-  document.getElementById('poolLen').value = menu.pool;
-  document.getElementById('menuNote').value = menu.note;
-
-  $sections.innerHTML = '';
-  menu.sections.forEach((sec, si) => $sections.appendChild(renderSection(sec, si)));
-  renderTotals();
-}
-
-function renderSection(sec, si) {
-  const card = document.createElement('div');
-  card.className = 'card section';
-
-  const head = document.createElement('div');
-  head.className = 'section-head';
-
-  const name = document.createElement('input');
-  name.className = 'sec-name';
-  name.value = sec.name;
-  name.setAttribute('list', 'secPresets');
-  name.oninput = () => { sec.name = name.value; };
-
-  const tot = document.createElement('span');
-  tot.className = 'sec-total';
-
-  const up = opBtn('↑', () => moveSection(si, -1));
-  const down = opBtn('↓', () => moveSection(si, +1));
-  const del = opBtn('✕ 削除', () => { menu.sections.splice(si, 1); render(); }, true);
-
-  head.append(name, tot, up, down, del);
-  card.appendChild(head);
-
-  const table = document.createElement('table');
-  table.className = 'items';
-  table.innerHTML = `<thead><tr>
-    <th>本数</th><th></th><th>距離(m)</th><th>種類</th><th>泳法</th><th>サークル</th><th>備考</th>
-    <th style="text-align:right">小計</th><th class="c-ops"></th>
-  </tr></thead>`;
-  const tbody = document.createElement('tbody');
-
-  sec.items.forEach((it, ii) => tbody.appendChild(renderRow(sec, it, si, ii, tot)));
-  table.appendChild(tbody);
-  card.appendChild(table);
-
-  const addRow = document.createElement('button');
-  addRow.className = 'add-row-btn';
-  addRow.textContent = '＋ 行を追加';
-  addRow.onclick = () => {
-    const last = sec.items[sec.items.length - 1];
-    sec.items.push(last ? { ...last } : newItem());
-    render();
-  };
-  card.appendChild(addRow);
-
-  updateSecTotal(sec, tot);
-  return card;
-}
-
-function renderRow(sec, it, si, ii, totEl) {
-  const tr = document.createElement('tr');
-
-  const reps = numInput(it.reps, v => { it.reps = v; refresh(); }, 1);
-  const dist = selInput(DIST_OPTIONS, String(it.dist), v => { it.dist = +v; refresh(); });
-  const type = selInput(TYPES, it.type, v => { it.type = v; });
-  const stroke = selInput(STROKES, it.stroke, v => { it.stroke = v; });
-
-  const circle = selInput(CIRCLE_OPTIONS, it.circle, v => { it.circle = v; refresh(); });
-  circle.options[0].textContent = 'なし';
-
-  const note = document.createElement('input');
-  note.placeholder = 'Des / ハード / 呼吸制限 など';
-  note.value = it.note;
-  note.oninput = () => { it.note = note.value; };
-
-  const calc = document.createElement('td');
-  calc.className = 'c-calc';
-
-  const ops = document.createElement('td');
-  ops.className = 'c-ops';
-  ops.append(
-    opBtn('↑', () => moveItem(sec, ii, -1)),
-    opBtn('↓', () => moveItem(sec, ii, +1)),
-    opBtn('✕', () => { sec.items.splice(ii, 1); render(); }, true),
-  );
-
-  tr.append(
-    td(reps, 'c-reps'), tdText('×', 'c-x'), td(dist, 'c-dist'),
-    td(type, 'c-type'), td(stroke, 'c-stroke'), td(circle, 'c-circle'),
-    td(note, 'c-note'), calc, ops,
-  );
-
-  function refresh() {
-    const t = itemTime(it);
-    calc.textContent = `${itemDist(it)}m` + (t ? ` / ${fmtTime(t)}` : '');
-    updateSecTotal(sec, totEl);
-    renderTotals();
-  }
-  refresh();
-  return tr;
-}
-
-function updateSecTotal(sec, el) {
-  const t = sectionTotals(sec);
-  el.textContent = `小計 ${t.dist}m` + (t.time ? ` / ${fmtTime(t.time)}` : '');
-}
-
-function renderTotals() {
-  let dist = 0, time = 0;
-  menu.sections.forEach(s => { const t = sectionTotals(s); dist += t.dist; time += t.time; });
-  document.getElementById('totalDist').textContent = dist.toLocaleString() + ' m';
-  document.getElementById('totalTime').textContent = fmtTime(time);
-  document.getElementById('totalSecs').textContent = menu.sections.length;
-}
-
-// ---------- 小物 ----------
-function td(el, cls) { const c = document.createElement('td'); if (cls) c.className = cls; c.appendChild(el); return c; }
-function tdText(txt, cls) { const c = document.createElement('td'); c.className = cls; c.textContent = txt; return c; }
-function numInput(val, onChange, step) {
-  const i = document.createElement('input');
-  i.type = 'number'; i.min = 0; i.step = step; i.value = val;
-  i.oninput = () => onChange(+i.value || 0);
-  return i;
-}
-function selInput(opts, val, onChange) {
-  const s = document.createElement('select');
-  opts.forEach(o => s.add(new Option(o, o)));
-  if (!opts.includes(val)) s.add(new Option(val, val));
-  s.value = val;
-  s.onchange = () => onChange(s.value);
-  return s;
-}
-function opBtn(label, fn, danger) {
-  const b = document.createElement('button');
-  b.className = 'icon-btn' + (danger ? ' danger' : '');
-  b.textContent = label;
-  b.onclick = fn;
-  return b;
-}
-function moveSection(i, d) {
-  const j = i + d;
-  if (j < 0 || j >= menu.sections.length) return;
-  [menu.sections[i], menu.sections[j]] = [menu.sections[j], menu.sections[i]];
-  render();
-}
-function moveItem(sec, i, d) {
-  const j = i + d;
-  if (j < 0 || j >= sec.items.length) return;
-  [sec.items[i], sec.items[j]] = [sec.items[j], sec.items[i]];
-  render();
-}
-
-// ---------- 保存・読み込み ----------
-function loadAll() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-  catch { return []; }
-}
-function saveAll(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
-
-function saveMenu() {
-  if (!menu.title.trim()) {
-    menu.title = prompt('メニュー名を入力してください', `${menu.date} メニュー`) || '';
-    if (!menu.title.trim()) return;
-  }
-  const list = loadAll();
-  if (menu.id == null) menu.id = Date.now();
-  const idx = list.findIndex(m => m.id === menu.id);
-  const copy = JSON.parse(JSON.stringify(menu));
-  if (idx >= 0) list[idx] = copy; else list.unshift(copy);
-  saveAll(list);
-  render();
-  alert(`「${menu.title}」を保存しました`);
-}
-
-function renderSavedList() {
-  const box = document.getElementById('savedList');
-  const list = loadAll();
-  box.innerHTML = '';
-  if (!list.length) {
-    box.innerHTML = '<div class="empty-note">保存済みメニューはありません</div>';
-    return;
-  }
-  list.forEach(m => {
-    let dist = 0;
-    m.sections.forEach(s => s.items.forEach(it => { dist += (+it.reps || 0) * (+it.dist || 0); }));
-    const row = document.createElement('div');
-    row.className = 'saved-item';
-
-    const info = document.createElement('div');
-    info.className = 's-info';
-    info.innerHTML = `<div class="s-title"></div><div class="s-sub"></div>`;
-    info.querySelector('.s-title').textContent = m.title || '(無題)';
-    info.querySelector('.s-sub').textContent = `${m.date} ・ ${dist.toLocaleString()}m ・ ${m.pool}mプール${m.note ? ' ・ ' + m.note : ''}`;
-    info.onclick = () => { menu = JSON.parse(JSON.stringify(m)); render(); dlgList.close(); };
-
-    const dup = opBtn('複製', () => {
-      menu = JSON.parse(JSON.stringify(m));
-      menu.id = null;
-      menu.title = m.title + ' (コピー)';
-      render(); dlgList.close();
-    });
-    const del = opBtn('削除', () => {
-      if (!confirm(`「${m.title}」を削除しますか？`)) return;
-      saveAll(loadAll().filter(x => x.id !== m.id));
-      renderSavedList();
-    }, true);
-
-    row.append(info, dup, del);
-    box.appendChild(row);
-  });
-}
-
-// ---------- JPG / PDF 書き出し ----------
-function renderMenuToCanvas() {
-  const S = 2;            // 解像度スケール
-  const W = 800, M = 40;  // 幅・余白
-  const rowH = 30, secHeadH = 40, secGap = 16;
-  const FONT = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif';
-
-  let H = 130;
-  menu.sections.forEach(sec => { H += secHeadH + sec.items.length * rowH + secGap; });
-  H += 84;
-
-  const canvas = document.createElement('canvas');
-  canvas.width = W * S; canvas.height = H * S;
-  const ctx = canvas.getContext('2d');
-  ctx.scale(S, S);
-
-  const ellipsis = (text, maxW) => {
-    if (ctx.measureText(text).width <= maxW) return text;
-    while (text.length && ctx.measureText(text + '…').width > maxW) text = text.slice(0, -1);
-    return text + '…';
-  };
-
-  // 背景・ヘッダ帯
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#0b6bcb'; ctx.fillRect(0, 0, W, 92);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 24px ' + FONT;
-  ctx.fillText(ellipsis(menu.title || 'スイムメニュー', W - M * 2), M, 40);
-  ctx.font = '14px ' + FONT;
-  ctx.fillText(`${menu.date}　${menu.pool}mプール${menu.note ? '　' + menu.note : ''}`, M, 70);
-
-  let y = 126;
-  menu.sections.forEach(sec => {
-    // セクション見出し
-    ctx.font = 'bold 17px ' + FONT; ctx.fillStyle = '#0b6bcb';
-    ctx.fillText(sec.name, M, y);
-    const st = sectionTotals(sec);
-    ctx.font = '13px ' + FONT; ctx.fillStyle = '#64798a'; ctx.textAlign = 'right';
-    ctx.fillText(`${st.dist}m` + (st.time ? ` / ${fmtTime(st.time)}` : ''), W - M, y);
-    ctx.textAlign = 'left';
-    ctx.strokeStyle = '#0b6bcb'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(M, y + 8); ctx.lineTo(W - M, y + 8); ctx.stroke();
-    y += secHeadH - 6;
-
-    sec.items.forEach(it => {
-      ctx.fillStyle = '#1c2b36';
-      ctx.font = 'bold 15px ' + FONT;
-      ctx.fillText(`${it.reps} × ${it.dist}`, M, y);
-      ctx.font = '14px ' + FONT;
-      ctx.fillText(`${it.type} / ${it.stroke}`, M + 120, y);
-      if (it.circle) { ctx.fillStyle = '#0b6bcb'; ctx.fillText('@' + it.circle, M + 250, y); }
-      if (it.note) {
-        ctx.fillStyle = '#1c2b36';
-        ctx.fillText(ellipsis(it.note, W - M - (M + 330) - 90), M + 330, y);
-      }
-      ctx.fillStyle = '#64798a'; ctx.font = '13px ' + FONT; ctx.textAlign = 'right';
-      ctx.fillText(`${itemDist(it)}m`, W - M, y);
-      ctx.textAlign = 'left';
-      y += rowH;
-    });
-    y += secGap;
-  });
-
-  // 合計バー
-  let dist = 0, time = 0;
-  menu.sections.forEach(s => { const t = sectionTotals(s); dist += t.dist; time += t.time; });
-  ctx.fillStyle = '#084c93'; ctx.fillRect(0, H - 64, W, 64);
-  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px ' + FONT;
-  ctx.fillText(`総距離 ${dist.toLocaleString()} m`, M, H - 25);
-  ctx.fillText(`推定所要時間 ${fmtTime(time)}`, M + 280, H - 25);
-  return canvas;
-}
-
-function exportName() {
-  return `${(menu.title || 'menu').replace(/[\/\\:*?"<>|]/g, '_')}_${menu.date}`;
-}
-function download(blob, filename) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-}
-function exportJPG() {
-  renderMenuToCanvas().toBlob(b => download(b, exportName() + '.jpg'), 'image/jpeg', 0.92);
-}
-async function exportPDF() {
-  const canvas = renderMenuToCanvas();
-  const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.92));
-  const jpeg = new Uint8Array(await blob.arrayBuffer());
-  download(jpegToPdf(jpeg, canvas.width, canvas.height), exportName() + '.pdf');
-}
-// JPEG 1枚を貼ったPDFを自前で組み立てる（ライブラリ不要・日本語フォント埋め込み不要）
-function jpegToPdf(jpeg, w, h) {
-  const pageW = 595.28, pageH = pageW * h / w; // A4幅基準
-  const enc = new TextEncoder();
-  const chunks = [];
-  let offset = 0;
-  const push = data => {
-    const b = typeof data === 'string' ? enc.encode(data) : data;
-    chunks.push(b); offset += b.length;
-  };
-  const offsets = [];
-  push('%PDF-1.4\n');
-  offsets.push(offset);
-  push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-  offsets.push(offset);
-  push('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
-  offsets.push(offset);
-  push(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
-  offsets.push(offset);
-  push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`);
-  push(jpeg);
-  push('\nendstream\nendobj\n');
-  const content = `q\n${pageW.toFixed(2)} 0 0 ${pageH.toFixed(2)} 0 0 cm\n/Im1 Do\nQ\n`;
-  offsets.push(offset);
-  push(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
-  const xrefPos = offset;
-  let xref = 'xref\n0 6\n0000000000 65535 f \n';
-  offsets.forEach(o => { xref += String(o).padStart(10, '0') + ' 00000 n \n'; });
-  push(xref + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
-  const out = new Uint8Array(offset);
-  let p = 0;
-  chunks.forEach(c => { out.set(c, p); p += c.length; });
-  return new Blob([out], { type: 'application/pdf' });
-}
-
-// ---------- イベント ----------
-document.getElementById('menuTitle').oninput = e => { menu.title = e.target.value; };
-document.getElementById('menuDate').oninput  = e => { menu.date = e.target.value; };
-document.getElementById('poolLen').onchange  = e => { menu.pool = e.target.value; };
-document.getElementById('menuNote').oninput  = e => { menu.note = e.target.value; };
-
-document.getElementById('btnAddSection').onclick = () => {
-  menu.sections.push({ name: 'Main', items: [newItem()] });
-  render();
-};
-document.getElementById('btnNew').onclick = () => {
-  if (confirm('新規メニューを作成しますか？（未保存の変更は失われます）')) {
-    menu = newMenu(); render();
-  }
-};
-document.getElementById('btnSave').onclick = saveMenu;
-const dlgList = document.getElementById('dlgList');
-document.getElementById('btnList').onclick = () => { renderSavedList(); dlgList.showModal(); };
-document.getElementById('btnPrint').onclick = () => window.print();
-document.getElementById('btnJpg').onclick = exportJPG;
-document.getElementById('btnPdf').onclick = exportPDF;
-
-// セクション名のプリセット候補
-const dl = document.createElement('datalist');
-dl.id = 'secPresets';
-SECTION_PRESETS.forEach(p => dl.appendChild(new Option(p, p)));
-document.body.appendChild(dl);
-
-render();
-
-// PWA: オフライン対応（https または localhost でのみ有効）
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
